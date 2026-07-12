@@ -104,5 +104,5 @@ const addToCart = async (req, res) => {
 
 
 export {
-    listProducts, updateProduct, createProduct
+    listProducts, updateProduct, createProduct,  addToCart
 }
