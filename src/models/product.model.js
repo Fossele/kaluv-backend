@@ -1,23 +1,25 @@
+
+
 import mongoose, {Schema} from 'mongoose';
 
-const paymentSchema = new Schema({
+const productSchema = new Schema({
     name: {
         type: String,
         required: true,
         trim: true
-    }, amount: {
+    }, 
+    description: {
+        type: String,
+        required: true,
+        trim: true
+    }, price: {
         type: mongoose.Schema.Types.Decimal128,
-        require: true, 
-        
-    }, method: {
-          type: String,
-          required: true
+        require: true,      
     },status: {
         type: String,
-        enum: ['pending', 'failed', 'success'],
-        default: 'pending',
-        trim: true
+        enum: ['stocked', 'sold'],
+        default: 'stocked'
     }
 }, {timestamps: true}); 
 
-export const Payment  = mongoose.model('Payment', productSchema);
+export const Product = mongoose.model('Product', productSchema);

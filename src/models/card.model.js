@@ -6,12 +6,26 @@ const cartSchema = new Schema({
         required: true,
         ref: 'User'
     }, 
-     products: {
-        type: [mongoose.Schema.Types.ObjectId],
-        ref: 'Product',
-        required: true, 
-        trim: true
+     
+    status: {
+        type: String,
+        enum: ['active', 'completed'],
+        default: 'active'
     }
 }, {timestamps: true}); 
+
+const cartItemSchema = new Schema({
+    cart:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Cart',
+        required: true, 
+        
+
+    }, product: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Product',
+        required: true, 
+    }, 
+})
 
 export const Cart = mongoose.model('Cart', cartSchema);
