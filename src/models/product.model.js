@@ -15,10 +15,9 @@ const productSchema = new Schema({
     }, price: {
         type: mongoose.Schema.Types.Decimal128,
         require: true,      
-    },status: {
-        type: String,
-        enum: ['stocked', 'sold'],
-        default: 'stocked'
+    }, quantity: {
+        type: Number,
+        default: 1
     }
 }, {timestamps: true}); 
 

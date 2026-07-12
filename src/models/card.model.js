@@ -1,7 +1,7 @@
 import mongoose, {Schema} from 'mongoose';
 
 const cartSchema = new Schema({
-    user: {
+    userId: {
         type: mongoose.Schema.Types.ObjectId,
         required: true,
         ref: 'User'
@@ -13,19 +13,5 @@ const cartSchema = new Schema({
         default: 'active'
     }
 }, {timestamps: true}); 
-
-const cartItemSchema = new Schema({
-    cart:{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Cart',
-        required: true, 
-        
-
-    }, product: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Product',
-        required: true, 
-    }, 
-})
 
 export const Cart = mongoose.model('Cart', cartSchema);
