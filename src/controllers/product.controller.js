@@ -1,8 +1,6 @@
 import mongoose from "mongoose";
 import { Product } from "../models/product.model.js";
-import { CartItem } from "../models/cartItem.model.js";
-import jwt from 'jsonwebtoken';
-import { userCart } from "../utils/userCart.js";
+
 
 
 const createProduct = async (req, res) => {
@@ -67,41 +65,9 @@ const listProducts = async (req, res) => {
     }
 }
 
-const addToCart = async (req, res) => {
-
-    try {
-        const { productId, quantity } = req.body;
-
-        const user = req.user;
-
-
-        if (!mongoose.isValidObjectId(productId)) {
-            return res.status(400).json({ message: "Invalid productID format." });
-        }
-
-        const cart = await userCart(user._id);
-
-        let existing = await CartItem.exists({ productId: productId });
-
-        let cartItem;
-
-        if (!existing) {
-            cartItem = await CartItem.create({ cartId: cart._id, productId: productId, quantity: quantity });
-            return res.status(200).json({ message: 'Operation successful. Added product to cart', data: { cartItem } });
-        }
-
-        cartItem = await CartItem.findOneAndUpdate({ productId: productId }, { $inc: { quantity: quantity }}, {returnDocument: 'after'});
-
-        return res.status(200).json({ message: 'Operation successful. Added product to cart', data: { cartItem } });
-
-    } catch (error) {
-        console.log(error);
-        res.status(500).json({ message: 'Internal server error' });
-    }
-}
 
 
 
 export {
-    listProducts, updateProduct, createProduct, addToCart
+    listProducts, updateProduct, createProduct
 }

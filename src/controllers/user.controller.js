@@ -109,7 +109,7 @@ const logOut = async (req, res) => {
             return res.status(400).json({ message: "User do not exist." });
         }
 
-        const token = createToken(user._id);
+
         res.cookie('token', "", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",

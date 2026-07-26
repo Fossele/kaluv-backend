@@ -23,3 +23,5 @@ const orderSchema = new Schema({
         enum: ['succeeded', 'failed']
     }
 });
+
+export const Order = mongoose.model('Order', orderSchema);
