@@ -1,7 +1,7 @@
 import { User } from '../models/User.js';
 import jwt from 'jsonwebtoken';
 
-export const protectedRoute = async (req, res, next) => {
+const protectedRoute = async (req, res, next) => {
     try {
 
         const token = req.cookies.token;
@@ -17,4 +17,19 @@ export const protectedRoute = async (req, res, next) => {
     }
 };
 
-export default protectedRoute;
+const restrictTo = (role) =>{
+    return async (req, res, next) => {
+        try {
+                if(req.user.role != role){
+                    return res.status(404).json({ message: "Not authorized." });
+                }
+                
+                next();
+            } catch (error) {
+                console.log(error)
+                return res.status(404).json({ message: "Token verification failed" });
+            }
+    }
+}
+
+export  {protectedRoute, restrictTo};
