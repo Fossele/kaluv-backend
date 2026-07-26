@@ -26,7 +26,7 @@ const userSchema = new Schema(
             maxLength: 40,
             required: true,
 
-        }, password: {
+        }, role: {
             type: String,
             trim: true,
             enum: ['customer', 'seller', 'admin'],

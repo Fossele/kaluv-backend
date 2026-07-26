@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import { Product } from "../models/product.model.js";
 import { CartItem } from "../models/cartItem.model.js";
@@ -15,7 +14,7 @@ const createProduct = async (req, res) => {
 
         const product = await Product.create({ name, description, price });
 
-        return res.status(200).json({ message: 'Product successfully created.', product: { id: product._id, name: product.name, description: product.description, price: price.product } })
+        return res.status(200).json({ message: 'Product successfully created.', data: { product: { id: product._id, name: product.name, description: product.description, price: price.product } } });
 
     } catch (error) {
         console.log(error);
@@ -33,17 +32,17 @@ const updateProduct = async (req, res) => {
             return res.status(404).json({ message: "No id provided." });
         }
 
-        if (!mongoose.isValidObjectId(id)) {
+        if (!mongoose.isValidObjectId(req.params.id)) {
             return res.status(400).json({ message: "Invalid ID format." });
         }
 
-        const updated = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const updated = await Product.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
 
         if (!updated) {
             return res.status(404).json({ message: "Product do not exist." })
         }
 
-        return res.status(200).json({ message: 'Product successfully updated.', "Updated product": { updated } })
+        return res.status(200).json({ message: 'Product successfully updated.', data: { updated } })
 
     } catch (error) {
         console.log(error);
@@ -60,7 +59,7 @@ const listProducts = async (req, res) => {
             return res.status(404).json({ message: "No product." });
         }
 
-        return res.status(200).json({ message: 'Found all products in store.', product: { products } });
+        return res.status(200).json({ message: 'Found all products in store.', data: { products } });
 
     } catch (error) {
         console.log(error);
@@ -80,20 +79,20 @@ const addToCart = async (req, res) => {
             return res.status(400).json({ message: "Invalid productID format." });
         }
 
-        const cart = userCart(user._id);
+        const cart = await userCart(user._id);
 
         let existing = await CartItem.exists({ productId: productId });
 
         let cartItem;
 
-        if(existing){
-            cartItem = await CartItem.create({ productId: productId, cartId: cart._id, quantity: quantity });
-            return res.status(200).json({ message: 'Operation successful. Added product to cart', cartItem: { cartItem } });
+        if (!existing) {
+            cartItem = await CartItem.create({ cartId: cart._id, productId: productId, quantity: quantity });
+            return res.status(200).json({ message: 'Operation successful. Added product to cart', data: { cartItem } });
         }
-        
-        cartItem = await CartItem.findOneAndUpdate({productId: productId}, {$inc:{quantity: quantity}});
 
-        return res.status(200).json({ message: 'Operation successful. Added product to cart', cartItem: { cartItem } });
+        cartItem = await CartItem.findOneAndUpdate({ productId: productId }, { $inc: { quantity: quantity }}, {returnDocument: 'after'});
+
+        return res.status(200).json({ message: 'Operation successful. Added product to cart', data: { cartItem } });
 
     } catch (error) {
         console.log(error);

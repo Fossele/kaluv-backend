@@ -45,7 +45,7 @@ const registerAsSeller = async (req, res) => {
             return res.status(404).json({ message: "User already exists." })
         }
 
-        const user = await User.create({ username, email: email.toLowerCase(), password, role: 'seller'});
+        const user = await User.create({ username, email: email.toLowerCase(), password: password, role: 'seller'});
         const token = createToken(user._id);
         res.cookie('token', token, {
             maxAge: 7 * 24 * 60 * 60,
@@ -77,20 +77,20 @@ const logIn = async (req, res) => {
         }
 
 
-        const isMatch = await user.comparePassword("adddjrjrjzej");
+        const isMatch = await user.comparePassword(password);
         if (!isMatch) {
             return res.status(401).json({ message: "Wrong password." });
         }
 
         const token = createToken(user._id);
         res.cookie('token', token, {
-            maxAge: 7 * 24 * 60 * 60,
+            maxAge: 7 * 24 * 60 * 60 * 60,
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "strict"
         });
 
-        return res.status(200).json({ message: 'User successfully logged in.' });
+        return res.status(200).json({ message: 'User successfully logged in.', user: {id: user._id , role: user.role} });
     } catch (error) {
         console.log(error);
         res.status(500).json({ message: 'Internal server error' })

@@ -13,7 +13,7 @@ const productSchema = new Schema({
         required: true,
         trim: true
     }, price: {
-        type: mongoose.Schema.Types.Decimal128,
+        type: Number,
         require: true,      
     }, quantity: {
         type: Number,

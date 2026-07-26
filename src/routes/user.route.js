@@ -1,10 +1,10 @@
 import { Router } from "express";
-import { logIn, register, logOut } from "../controllers/user.controller.js";
+import { logIn, register, logOut, registerAsSeller } from "../controllers/user.controller.js";
 
 const router = Router(); 
 
 router.route('/register').post(register);
-router.route('/register-seller').post(register);
+router.route('/register-seller').post(registerAsSeller);
 router.route('/login').post(logIn);
 router.route('/logout').post(logOut);
 
