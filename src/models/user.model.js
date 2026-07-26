@@ -26,7 +26,14 @@ const userSchema = new Schema(
             maxLength: 40,
             required: true,
 
+        }, password: {
+            type: String,
+            trim: true,
+            enum: ['customer', 'seller', 'admin'],
+            default: 'customer'
         }
+
+
     }, { timestamps: true }
 )
 

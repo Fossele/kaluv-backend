@@ -2,11 +2,12 @@ import { Router } from "express";
 
 
 import {listProducts, updateProduct, createProduct,  addToCart} from "../controllers/product.controller.js";
+import { protectedRoute, restrictTo } from "../middleware/auth.js";
 
 const router = Router(); 
 
-router.route('/:id').patch(updateProduct);
-router.route('/').post(createProduct);
+router.route('/:id').patch(protectedRoute, restrictTo('seller'), updateProduct);
+router.route('/').post(protectedRoute, restrictTo('seller'),createProduct);
 router.route('/').get(listProducts);
 router.route('/cart').post(addToCart);
 

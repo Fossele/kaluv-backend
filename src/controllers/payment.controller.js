@@ -1,7 +1,7 @@
 import Stripe from "stripe";
 import app from "../app.js"
 
-const stripe = Stripe(process.env.STRIPE_API_KEY);
+const stripe = Stripe(`${process.env.STRIPE_API_KEY}`);
 
 app.post('/create-checkout-session', async (req, res) => {
   const session = await stripe.checkout.sessions.create({

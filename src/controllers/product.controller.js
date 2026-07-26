@@ -1,6 +1,6 @@
 
 import mongoose from "mongoose";
-import { Product } from "../models/payment.model.js";
+import { Product } from "../models/product.model.js";
 import { CartItem } from "../models/cartItem.model.js";
 import jwt from 'jsonwebtoken';
 import { userCart } from "../utils/userCart.js";
@@ -81,19 +81,19 @@ const addToCart = async (req, res) => {
         }
 
         const cart = userCart(user._id);
-        const cartItem = await CartItem.create({ productId: productId, cartId: cart._id, quantity: quantity })
 
-        let cartItem = await CartItem.findOne({ productId: productId });
+        let existing = await CartItem.exists({ productId: productId });
 
-        if (cartItem) {
-            cartItem.quantity += Number(quantity);
-            cartItem.save();
-        } else {
-            cartItem = await CartItem.create({ productId: productId, cartId: cart._id, quantity: quantity })
+        let cartItem;
+
+        if(existing){
+            cartItem = await CartItem.create({ productId: productId, cartId: cart._id, quantity: quantity });
+            return res.status(200).json({ message: 'Operation successful. Added product to cart', cartItem: { cartItem } });
         }
+        
+        cartItem = await CartItem.findOneAndUpdate({productId: productId}, {$inc:{quantity: quantity}});
 
-
-        return res.status(200).json({ message: 'Operation successful. Added product to cart', cartItem:  {cartItem} });
+        return res.status(200).json({ message: 'Operation successful. Added product to cart', cartItem: { cartItem } });
 
     } catch (error) {
         console.log(error);
@@ -104,5 +104,5 @@ const addToCart = async (req, res) => {
 
 
 export {
-    listProducts, updateProduct, createProduct,  addToCart
+    listProducts, updateProduct, createProduct, addToCart
 }
