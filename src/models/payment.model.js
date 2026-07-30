@@ -1,15 +1,13 @@
 import mongoose, { Schema } from 'mongoose';
 
-const paymentSchema = new Schema({
+export const paymentSchema = new Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
         required: true,
-    }, orderId: {
-        type: mongoose.Schema.type.ObjectId,
-        ref: 'Order',
-        required: 'true'
-    }, currency: {
+    },
+    
+    currency: {
         type: String,
         required: true,
         default: 'USD',

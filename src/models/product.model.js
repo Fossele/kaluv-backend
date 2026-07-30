@@ -17,8 +17,20 @@ const productSchema = new Schema({
         require: true,      
     }, quantity: {
         type: Number,
-        default: 1
+        required: true
     }
 }, {timestamps: true}); 
 
 export const Product = mongoose.model('Product', productSchema);
+
+/*
+ formData.append("title", title)
+        formData.append("description", description)
+        formData.append("price", price)
+        formData.append("compareAtPrice", compareAtPrice)
+        formData.append("category", category)
+        formData.append("stock", stock)
+        formData.append("sku", sku)
+
+        if (file) formData.append("image", file)
+*/

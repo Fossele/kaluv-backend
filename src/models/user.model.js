@@ -8,7 +8,6 @@ const userSchema = new Schema(
         username: {
             type: String,
             trim: true,
-            unique: true,
             required: true,
             lowercase: true
 

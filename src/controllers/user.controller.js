@@ -1,7 +1,14 @@
-
+import mongoose from "mongoose";
 import { Cart } from "../models/card.model.js";
 import { User } from "../models/user.model.js";
 import createToken from "../utils/createToken.js";
+import nodemailer from "nodemailer";
+//import crypto from 'crypto';
+//https://www.mindstudio.ai/blog/how-to-add-authentication-web-app
+
+
+
+
 
 const register = async (req, res) => {
     try {
@@ -45,7 +52,7 @@ const registerAsSeller = async (req, res) => {
             return res.status(404).json({ message: "User already exists." })
         }
 
-        const user = await User.create({ username, email: email.toLowerCase(), password: password, role: 'seller'});
+        const user = await User.create({ username, email: email.toLowerCase(), password: password, role: 'seller' });
         const token = createToken(user._id);
         res.cookie('token', token, {
             maxAge: 7 * 24 * 60 * 60,
@@ -54,7 +61,7 @@ const registerAsSeller = async (req, res) => {
             sameSite: "strict"
         });
 
-        return res.status(200).json({ message: 'New seller successfully created.', user: { id: user._id, username: user.username, email: user.email, role: user.role} })
+        return res.status(200).json({ message: 'New seller successfully created.', user: { id: user._id, username: user.username, email: user.email, role: user.role } })
 
     } catch (error) {
         console.log(error);
@@ -79,7 +86,7 @@ const logIn = async (req, res) => {
 
         const isMatch = await user.comparePassword(password);
         if (!isMatch) {
-            return res.status(401).json({ message: "Wrong password." });
+            return res.status(405).json({ message: "Wrong password." });
         }
 
         const token = createToken(user._id);
@@ -90,7 +97,7 @@ const logIn = async (req, res) => {
             sameSite: "strict"
         });
 
-        return res.status(200).json({ message: 'User successfully logged in.', user: {id: user._id , role: user.role} });
+        return res.status(200).json({ message: 'User successfully logged in.', user: { id: user._id, role: user.role } });
     } catch (error) {
         console.log(error);
         res.status(500).json({ message: 'Internal server error' })
@@ -123,9 +130,50 @@ const logOut = async (req, res) => {
     }
 }
 
+const deleteUser = async (req, res) => {
+    try {
+
+        if (Object.keys(req.params) == 0) {
+            return res.status(404).json({ message: "No id provided." });
+        }
+
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid ID format." });
+        }
+
+        const deleted = await User.findByIdAndDelete(req.params.id);
+
+        if (!deleted) {
+            return res.status(404).json({ message: "User do not exists." })
+        }
+
+        if (deleted.role == 'customer') {//if user is a customer his cart needs to be deleted too
+            await Cart.findOneAndDelete({userId: deleted._id})
+            return res.status(200).json({ message: 'User successfully deleted.', data: { deleted } })
+        }
+
+        return res.status(200).json({ message: 'User successfully deleted.', data: { deleted } })
+
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: 'Internal server error.' });
+    }
+}
+/*
+const sendVerificationEmail = async (userId, email) => {
+    try {
+        const code = crypto.randomBytes(32).toString('hex');
+        const expiresIn = new Date(Date.now()+60*60*1000) //1 hour to expires
+        await 
+    
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: 'Internal server error' });
+    }
+}
 
 
-
+*/
 export {
     logOut, logIn, register, registerAsSeller
 }

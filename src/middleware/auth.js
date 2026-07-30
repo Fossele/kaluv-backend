@@ -27,10 +27,9 @@ const protectedRoute = async (req, res, next) => {
 const restrictTo = (role) => {
     return async (req, res, next) => {
         try {
-            if (req.user.role != role) {
+            if (!role.includes(req.user.role)) {
                 return res.status(404).json({ message: "Not authorized." });
             }
-
             next();
         } catch (error) {
             console.log(error)
