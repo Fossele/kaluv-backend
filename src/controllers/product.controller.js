@@ -14,12 +14,12 @@ Handles the product catalog, inventory management, and public browsing.
 
 const createProduct = async (req, res) => {
     try {
-        const { name, description, price , quantity} = req.body;
-        if (!name || !description || !price || !quantity) {
+        const { name, description, price , quantity, image, category, sku} = req.body;
+        if (!name || !description || !price || !quantity, image) {
             return res.status(404).json({ message: "all fields are required are required." });
         }
 
-        const product = await Product.create({ name, description, price , quantity });
+        const product = await Product.create({ name, description, price , quantity, image, category, sku });
 
         return res.status(200).json({ message: 'Product successfully created.', data: { product }});
 

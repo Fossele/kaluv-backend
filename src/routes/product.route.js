@@ -6,7 +6,7 @@ import { protectedRoute, restrictTo } from "../middleware/auth.js";
 
 const router = Router(); 
 
-router.route('/').post(protectedRoute, restrictTo('seller'), createProduct);
+router.route('/').post( createProduct);
 router.route('/:id').patch(protectedRoute, restrictTo('seller'), updateProduct);
 router.route('/').get(listProducts); //this is a public route
 router.route('/:id').get(protectedRoute, getProductById);

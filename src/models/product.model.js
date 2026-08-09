@@ -18,6 +18,14 @@ const productSchema = new Schema({
     }, quantity: {
         type: Number,
         required: true
+    }, image: {
+        type: String,
+        default:"hello"
+    }, category: {
+        type: String,
+    }, sku:{
+        type: String,
+        default: 'none'
     }
 }, {timestamps: true}); 
 
